@@ -7,9 +7,10 @@
 </p>
 
 > An end-to-end Excel analysis of 10,000 bank customers to find **who is leaving, why, and what the bank can do about it**.
-
-![Dashboard Preview](images/dashboard.png)
-<!-- Add a screenshot of your Dashboard sheet at images/dashboard.png -->
+<p align="center">
+  <img src="https://im.ge/i/QQcRXl9" width="400">
+  <img src="https://im.ge/i/QQcRl0X" width="400">
+</p>
 
 ---
 
