@@ -1,12 +1,10 @@
 # 🏦 Bank Customer Churn Analysis | Excel Dashboard
 
-
 <p>
   <img src="https://img.shields.io/badge/Tool-Microsoft%20Excel-217346?style=flat-square&labelColor=555555" />
-  <img src="https://img.shields.io/badge/Focus-Credit%20Risk%20%26%20Loan%20Performance-2563EB?style=flat-square&labelColor=555555" />
-  <img src="https://img.shields.io/badge/Records-38%2C576%20loans-0EA5E9?style=flat-square&labelColor=555555" />
+  <img src="https://img.shields.io/badge/Focus-Customer%20Churn%20%26%20Retention-2563EB?style=flat-square&labelColor=555555" />
+  <img src="https://img.shields.io/badge/Records-10%2C000%20customers-0EA5E9?style=flat-square&labelColor=555555" />
 </p>
-
 
 > An end-to-end Excel analysis of 10,000 bank customers to find **who is leaving, why, and what the bank can do about it**.
 
