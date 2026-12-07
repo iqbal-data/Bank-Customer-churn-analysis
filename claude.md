@@ -24,10 +24,34 @@ The analysis is built entirely in **Microsoft Excel** and ends in an interactive
 
 ## 📂 Dataset File
 
-- **File:** `Customer_Churn_Records` sheet inside [`bank_churn_Analysiss.xlsx`](./bank_churn_Analysiss.xlsx)
+- **File:** `Customer_Churn_Records` sheet inside [`bank_churn_Analysiss.xlsx`](./Bank_Churn_Analysis.xlsx)
 - **Size:** 10,000 rows × 20 columns
 - **Quality check:** no missing values and no duplicate rows
-- **Source:** *(add the link here, e.g. Kaggle "Bank Customer Churn" dataset)*
+- **Source:** *In This Repository*
+
+---
+
+## 🗃️ Dataset Contains
+
+| Column | Description |
+|---|---|
+| `CustomerId`, `Surname` | Customer identifiers |
+| `CreditScore` | Customer credit score |
+| `Geography` | Country: France, Germany, Spain |
+| `Gender` | Male / Female |
+| `Age` | Customer age (18–92) |
+| `Tenure` | Years with the bank (0–10) |
+| `Balance` | Account balance |
+| `NumOfProducts` | Number of bank products held (1–4) |
+| `HasCrCard` | Has a credit card (1/0) |
+| `IsActiveMember` | Active member (1/0) |
+| `EstimatedSalary` | Estimated annual salary |
+| `Exited` / `Churned` | Churn flag as 1/0 and Yes/No (**target**) |
+| `Complain` / `Complained` | Complaint flag as 1/0 and Yes/No |
+| `Satisfaction Score` | Customer rating, 1–5 |
+| `Card Type` | Diamond, Gold, Platinum, Silver |
+| `Point Earned` | Reward points earned |
+| `age group` | Derived band: Young (18–34), Middle-Age (35–49), Old (50–69), Very Old (70+) |
 
 ---
 
@@ -56,30 +80,6 @@ The analysis is built entirely in **Microsoft Excel** and ends in an interactive
 
 ---
 
-## 🗃️ Dataset Contains
-
-| Column | Description |
-|---|---|
-| `CustomerId`, `Surname` | Customer identifiers |
-| `CreditScore` | Customer credit score |
-| `Geography` | Country: France, Germany, Spain |
-| `Gender` | Male / Female |
-| `Age` | Customer age (18–92) |
-| `Tenure` | Years with the bank (0–10) |
-| `Balance` | Account balance |
-| `NumOfProducts` | Number of bank products held (1–4) |
-| `HasCrCard` | Has a credit card (1/0) |
-| `IsActiveMember` | Active member (1/0) |
-| `EstimatedSalary` | Estimated annual salary |
-| `Exited` / `Churned` | Churn flag as 1/0 and Yes/No (**target**) |
-| `Complain` / `Complained` | Complaint flag as 1/0 and Yes/No |
-| `Satisfaction Score` | Customer rating, 1–5 |
-| `Card Type` | Diamond, Gold, Platinum, Silver |
-| `Point Earned` | Reward points earned |
-| `age group` | Derived band: Young (18–34), Middle-Age (35–49), Old (50–69), Very Old (70+) |
-
----
-
 ## 📊 KPI Headline
 
 | KPI | Value |
@@ -97,17 +97,10 @@ The analysis is built entirely in **Microsoft Excel** and ends in an interactive
 
 ## 🔍 Analysis
 
-1. **Data preparation:** checked for nulls and duplicates, created the `age group` column, and loaded the data as an Excel Table / Data Model.
-2. **KPI build:** calculated totals, retention, churn rate, and averages with measures and formulas.
-3. **Segmentation:** built PivotTables for churn by age, age group, country, gender, products, tenure, satisfaction, card type, complaints, and activity status.
-4. **Correlation:** tested how strongly age and tenure move with churn rate.
-5. **Dashboard:** combined KPI cards, charts, and slicers so stakeholders can filter and explore.
-
----
-
 ## 📈 Every KPI in Depth & Insights
+<img align="right" src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_rate.png" alt="Churned Customers KPI" width="200">
 
-### 1. Churn & Retention Rate
+### 1. Churn & Retention Rate 
 - **20.38%** of customers left, which is roughly **1 in 5**.
 - Retention sits at 79.62%, so there is a lot of room for improvement.
 
