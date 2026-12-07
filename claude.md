@@ -42,7 +42,8 @@ The analysis is built entirely in **Microsoft Excel** and ends in an interactive
 | **Data Modelling** | Excel Data Model with calculated measures (Churn Rate, Total Customers) |
 | **Analysis** | PivotTables, calculated fields, age-group segmentation |
 | **Statistics** | Correlation (`CORREL`) |
-| **Formulas** | `GETPIVOTDATA`, `INDEX/MATCH`, `XLOOKUP` |
+| **GETPIVOTDATA** | retrieving summary measures from PivotTable/Data Model outputs |
+| **Excel formulas:** | `IF`, `SWITCH`, `CORREL`, `REPT`, `ROUND`, `INT`, `XLOOKUP`, `CONCAT`, `INDEX`,`GETPIVOTDATA`, `INDEX/MATCH`, `XLOOKUP` and `MATCH` |
 | **Visualisation** | PivotCharts, KPI cards, slicers, interactive dashboard |
 | **Skills** | Data cleaning, KPI design, segmentation, insight storytelling |
 
