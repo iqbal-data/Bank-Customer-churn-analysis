@@ -8,8 +8,8 @@
 
 > An end-to-end Excel analysis of 10,000 bank customers to find **who is leaving, why, and what the bank can do about it**.
 <p align="center">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Dashboard.png" width="400">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Others.png" width="400">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Dashboard.png" width="500">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Others.png" width="500">
 </p>
 
 ---
