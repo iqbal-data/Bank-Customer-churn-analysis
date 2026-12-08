@@ -222,7 +222,7 @@ Supporting questions:
 
 ### 7. Churn by Gender: Female 25.07% | Male 16.47%
 <p align="left">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender.png" alt="Bank Loan KPI Summary" width="350">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender.png" alt="Bank Loan KPI Summary" width="360">
 </p>
 
 **What it means:** Women leave at **1.5 times** the rate of men, a gap of **8.6 percentage points**.
@@ -232,6 +232,10 @@ Supporting questions:
 </p> 
 
 ### 8. Churn by Location: Germany 32.44% | Spain 16.67% | France 16.17%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location.png" alt="Bank Loan KPI Summary" width="350">
+</p>
+
 **What it means:** German customers churn at **twice** the rate of French and Spanish customers.
 - Germany also has the **highest average balance (about $119.7K vs. about $62K in France and Spain)**, so the customers leaving there carry more money.
 - **German women are the highest-risk country and gender combination, at 37.6% churn.**
