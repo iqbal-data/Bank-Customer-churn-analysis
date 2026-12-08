@@ -157,18 +157,32 @@ Supporting questions:
 ## 💡 Every KPI Depth Explained and Insights
 
 ### 1. Total Customers: 10,000
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Total_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 **What it means:** The size of the customer base analyzed.
 - The base is split almost evenly by gender (54.6% male, 45.4% female).
 - **France holds 50.1%** of customers, with Germany (25.1%) and Spain (24.8%) splitting the rest.
 
 ### 2. Retention Rate: 79.62% | Retained Customers: 7,962
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Retained_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 **What it means:** The share of customers who stayed with the bank.
 - About **4 in 5 customers stay**, which is a decent base but leaves clear room to improve.
 - Retained customers are younger on average (**37.4 years**) than churned customers (**44.8 years**).
+- For Create Bar Visual Use This Formula Used `REPT("█",ROUND(C4*20,0)) & REPT("░",20-ROUND(C4*20,0))`
 
 ### 3. Churn Rate: 20.38% | Churned Customers: 2,038
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churned_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 **What it means:** The share of customers who left. This is the central KPI of the project.
 - **1 in 5 customers has left.**
+- For Create This Visual Formula Used `REPT("█",ROUND(E4*20,0)) & REPT("░",20-ROUND(E4*20,0))`
 - Churn is not spread evenly. A handful of segments account for most of it:
   - **Germany** has 25% of customers but **40% of churners**.
   - **Women** are 45% of customers but **56% of churners**.
@@ -176,12 +190,18 @@ Supporting questions:
   - **Inactive members** are 48% of customers but **64% of churners**.
 
 ### 4. Average Satisfaction Score: 3.01 out of 5
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Avg_satisfaction.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 **What it means:** The average survey rating given by customers.
 - A middle-of-the-road score of 3.01 suggests customers are neither delighted nor unhappy.
+- For Create This Visual Formula Used `REPT("★", INT(F4)) & IF(F4-INT(F4)>=0.5,"⯨","") & REPT("☆", 5 - INT(F4) - IF(F4-INT(F4)>=0.5,1,0))`
 - **Surprisingly, satisfaction does not predict churn.** Churn sits at about 20% for every score from 1 to 5 (19.6% to 21.8%), and customers who rated 5 leave as often as those who rated 1.
 - This means the current survey is **not capturing what actually drives people away.**
 
 ### 5. Average Tenure: 5.01 years
+
 **What it means:** How long customers have been with the bank.
 - Churn is highest in a customer's first two years (about **22 to 23%**) and lowest at 7 years (about **17%**), but it moves between roughly 17% and 23% with no clear trend.
 - Tenure alone is not a strong churn signal.
