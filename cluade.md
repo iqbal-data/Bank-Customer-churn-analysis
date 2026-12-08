@@ -233,19 +233,32 @@ Supporting questions:
 
 ### 8. Churn by Location: Germany 32.44% | Spain 16.67% | France 16.17%
 <p align="left">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location.png" alt="Bank Loan KPI Summary" width="350">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location.png" alt="Bank Loan KPI Summary" width="380">
 </p>
 
 **What it means:** German customers churn at **twice** the rate of French and Spanish customers.
 - Germany also has the **highest average balance (about $119.7K vs. about $62K in France and Spain)**, so the customers leaving there carry more money.
 - **German women are the highest-risk country and gender combination, at 37.6% churn.**
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location_chart.png" alt="Bank Loan KPI Summary" width="350">
+</p> 
 
 ### 9. Average Balance: Churned $91,109 vs. Retained $72,743
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/avg_balanced_churn.png" alt="Bank Loan KPI Summary" width="380">
+</p>
+
 **What it means:** Customers who leave hold **25% more money** than those who stay.
 - Churned customers held about **$185.7M**, or **24.3% of all balances**, so the financial impact of churn is bigger than the 20.38% headcount suggests.
 - Customers with a zero balance churn less (13.8%) than customers with a balance (24.1%).
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/balanced_churn_chart.png" alt="Bank Loan KPI Summary" width="205">
+</p> 
 
 ### 10. Churn by Number of Products
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_product.png" alt="Bank Loan KPI Summary" width="380">
+</p>
 
 | Products held | Customers | Churn rate |
 |---|---|---|
@@ -256,6 +269,9 @@ Supporting questions:
 
 - **Holding exactly 2 products is the "sweet spot"**, with by far the lowest churn.
 - Customers with 3 or more products are only 3.3% of the base, but **86% of them leave**. This may point to a product fit, pricing, or service problem for bundled customers.
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_product_chart.png" alt="Bank Loan KPI Summary" width="350">
+</p> 
 
 ### 11. Churn by Activity Status
 - **Inactive members churn at 26.87%** versus **14.27% for active members**, almost double.
