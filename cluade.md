@@ -7,8 +7,8 @@
 > An interactive Excel dashboard that analyzes 10,000 bank customers to show **who is leaving, why they might be leaving, and where to act first**.
 
 <p align="center">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Dashboard.png" width="435">
-  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Others.png" width="435">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Dashboard.png" width="500">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Others.png" width="500">
 </p>
 
 ---
@@ -99,6 +99,9 @@ Supporting questions:
 ---
 
 ## 📊 KPI Headline
+<p align="center">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Core_KPI.png" alt="Bank Loan KPI Summary" width="850">
+</p>
 
 ### Core KPIs
 
@@ -124,6 +127,8 @@ Supporting questions:
 | **Churn by Complaint** | Complained **99.51%** vs. No complaint **0.05%** |
 | **Correlation: Age vs. Churn Rate** | **+49.98%** |
 | **Correlation: Credit Score vs. Churn Rate** | **−44.48%** |
+
+*All Are Mentioned In-Detailed Below*
 
 ---
 
