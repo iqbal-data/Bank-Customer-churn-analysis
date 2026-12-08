@@ -1,273 +1,389 @@
-# Bank Customer Churn Analysis | Microsoft Excel
+# 🏦 Bank Customer Churn Analysis Dashboard | Excel
 
-## Introduction
+![Tool](https://img.shields.io/badge/Tool-Microsoft%20Excel-217346?logo=microsoftexcel&logoColor=white)
+![Skills](https://img.shields.io/badge/Power%20Query%20%7C%20Power%20Pivot%20%7C%20DAX-1f4e79)
+![Records](https://img.shields.io/badge/Records-10%2C000%20customers-informational)
 
-This project analyzes **10,000 bank customer records** to understand customer retention and churn patterns. The workbook summarizes overall churn performance and compares customer segments by geography, gender, age group, tenure, number of products, account activity, complaints, satisfaction score, and card type.
+> An interactive Excel dashboard that analyzes 10,000 bank customers to show **who is leaving, why they might be leaving, and where to act first**.
 
-The objective is to identify customer groups with higher observed churn rates and turn those findings into practical questions for a bank's customer-retention team. The analysis is descriptive: it highlights patterns in this dataset and does not prove that any individual characteristic causes churn.
+<p align="center">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Dashboard.png" width="500">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churn_Others.png" width="500">
+</p>
 
-## Dataset File
+---
 
-- **Workbook:** `Bank_Churn_Analysis.xlsx`
-- **Raw-data sheet:** `Customer_Churn_Records ` (the worksheet name includes a trailing space)
-- **Analysis sheet:** `Analysis`
-- **Other workbook tabs:** `Dashboard` and `Others`
-- **Records:** 10,000 customers
-- **Columns:** 20
-- **Customer IDs:** 10,000 unique IDs; no duplicate IDs were found in the supplied data
-- **Completeness check:** no blank cells were found in the 10,000 raw records across the 20 fields
+## 📌 Introduction
 
-The supplied workbook does not state the original dataset publisher, source URL, licensing terms, or a reporting date range. Add the original dataset citation and confirm permission to redistribute the data before making the repository public. The workbook also does not explicitly document the currency or units for monetary fields, so this README does not assign a currency symbol.
+Winning a new customer costs far more than keeping an existing one. For a bank, every customer who leaves (**churns**) takes their deposits, loans, and future revenue with them. Understanding *who* leaves and *what they have in common* is the first step to keeping them.
 
-**Workbook note:** The supplied `Dashboard` and `Others` worksheets contain no populated cell values. The KPI and segment summaries used in this README are present on the `Analysis` sheet. Do not describe the two empty tabs as completed interactive dashboards unless they are populated before publication.
+This project analyzes **10,000 retail banking customers across France, Germany, and Spain**. I built a two-page interactive Excel dashboard powered by **Power Query, a Power Pivot Data Model, and DAX measures**. It tracks the bank's retention KPIs and breaks churn down by geography, gender, age, credit score, account balance, number of products, tenure, satisfaction, card type, and complaints.
 
-## Questions To Solve
+**Why it matters:** The dashboard helps a retention or marketing team find the highest-risk customer groups and prioritize where to spend their retention budget.
 
-1. What percentage of the 10,000 customers have churned, and what percentage have been retained?
-2. How do churn rates differ across France, Germany, and Spain?
-3. Is churn distributed differently across gender and the workbook's age groups?
-4. How does the number of bank products held relate to observed churn?
-5. Do active customers have a lower churn rate than inactive customers?
-6. How do churn rates vary by tenure, satisfaction score, card type, and credit-card ownership?
-7. How do average account balances compare between churned and retained customers?
-8. How strongly is the complaint indicator associated with the churn outcome, and is its timing suitable for predictive analysis?
+---
 
-## Skills and Tools Used
+## 📂 Dataset File
 
-- **Microsoft Excel** — data review, calculations, and analysis
-- **Excel Tables and structured references** — organizing and referencing customer records
-- **Data Model / PivotTable summaries** — aggregating customer counts and churn rates across segments
-- **`GETPIVOTDATA`** — retrieving summary measures from PivotTable/Data Model outputs
-- **Excel formulas:** `IF`, `SWITCH`, `CORREL`, `REPT`, `ROUND`, `INT`, `XLOOKUP`, `CONCAT`, `INDEX`, and `MATCH`
-- **KPI analysis** — churn rate, retention rate, customer counts, and average measures
-- **Segmentation analysis** — comparing churn across customer attributes
-- **Data-quality checks** — checking missing values, duplicate IDs, and derived-field consistency
-- **Business insight communication** — translating segment comparisons into retention questions and recommendations
-
-## Dataset Contains
-
-The raw-data sheet contains the following 20 fields:
-
-| Column | Description |
+| Item | Details |
 |---|---|
-| `CustomerId` | Unique customer identifier |
-| `Surname` | Customer surname |
-| `CreditScore` | Customer credit score |
-| `Geography` | Customer's country category (France, Germany, or Spain) |
-| `Gender` | Customer gender category |
-| `Age` | Customer age |
-| `Tenure` | Customer tenure value recorded by the dataset |
-| `Balance` | Customer account balance; currency is not documented in the workbook |
-| `NumOfProducts` | Number of bank products held by the customer |
-| `HasCrCard` | Credit-card indicator (`1` = yes, `0` = no) |
-| `IsActiveMember` | Active-member indicator (`1` = yes, `0` = no) |
-| `Churned` | Text churn label derived from `Exited` (`Yes` or `No`) |
-| `EstimatedSalary` | Estimated customer salary; currency is not documented in the workbook |
-| `Exited` | Churn outcome flag (`1` = exited/churned, `0` = retained) |
-| `Complained` | Text complaint label derived from `Complain` (`Yes` or `No`) |
-| `Complain` | Complaint indicator (`1` = yes, `0` = no) |
-| `Satisfaction Score` | Customer satisfaction score recorded on a 1–5 scale |
-| `Card Type` | Card category (Diamond, Gold, Platinum, or Silver) |
-| `Point Earned` | Customer points earned |
-| `age group` | Formula-derived age category |
+| **File** | [`Bank_Churn_Analysis.xlsx`](./Bank_Churn_Analysis.xlsx) |
+| **Location** | Included in this repository |
 
-### Derived fields in the workbook
+The workbook contains four sheets:
 
-- **`Churned`:** uses `IF` to convert `Exited = 1` into `Yes` and `Exited = 0` into `No`.
-- **`Complained`:** uses `IF` to convert `Complain = 1` into `Yes` and `Complain = 0` into `No`.
-- **`age group`:** uses `SWITCH(TRUE, ...)` with these thresholds: `Young` for ages below 35, `Middle-Age` for ages 35–49, `Old` for ages 50–69, and `Very Old` for ages 70 and above.
+| Sheet | Purpose |
+|---|---|
+| `Dashboard` | Page 1: headline KPIs, churn by gender, geography, age, credit score, balance, and complaints |
+| `Others` | Page 2: churn by number of products, tenure, satisfaction score, and card type |
+| `Analysis` | All pivot tables, correlation calculations, and chart sources behind the dashboards |
+| `Customer_Churn_Records` | The raw customer-level data (10,000 rows × 20 columns), stored as an Excel Table |
 
-## KPI Headline
+---
 
-The following headline values are reported in the workbook's `Analysis` sheet and were cross-checked against the raw customer records.
+## ❓ Question To Solve
 
-| KPI | Result | Meaning |
-|---|---:|---|
-| Total customers | **10,000** | Total customer records |
-| Retained customers | **7,962** | Customers with `Exited = 0` |
-| Retention rate | **79.62%** | Retained customers / total customers |
-| Churned customers | **2,038** | Customers with `Exited = 1` |
-| Churn rate | **20.38%** | Churned customers / total customers |
-| Average satisfaction score | **3.0138 / 5** | Average of `Satisfaction Score` |
-| Average tenure | **5.0128** | Average of `Tenure`; unit follows the source field |
-| Average age | **38.9218** | Average of `Age` |
+**Primary question:** *Which customers are leaving the bank, and what factors are linked to their decision?*
 
-## Analysis
+Supporting questions:
 
-The `Customer_Churn_Records` table is the source for the analysis. The workbook derives readable churn, complaint, and age-group fields using Excel formulas. The `Analysis` sheet then presents KPI measures and segment summaries using Excel Data Model / PivotTable-style outputs. `GETPIVOTDATA` formulas retrieve summary measures, while `CORREL` is used on grouped age/churn-rate and credit-score/churn-rate ranges.
+- What are the bank's overall retention and churn rates?
+- Does churn differ by country, gender, or age group?
+- Do customers who hold more products, have higher balances, or are more active stay longer?
+- Do satisfaction scores, card type, tenure, or credit score predict who leaves?
+- How strongly are customer complaints connected to churn?
 
-The main analytical steps are:
+---
 
-1. Review the raw customer table and its 20 fields.
-2. Use the `Exited` field as the churn outcome and convert it to a readable `Churned` label.
-3. Create age categories from the age thresholds defined in the workbook.
-4. Calculate overall customer, retention, churn, satisfaction, tenure, and age KPIs.
-5. Compare customer counts and churn rates across geography, gender, age group, product count, tenure, satisfaction score, card type, complaint status, and active-member status.
-6. Compare average account balances for churned and retained customers.
-7. Translate the largest segment differences into questions for further investigation and retention testing.
+## 🛠️ Skills Used or Tools Used
 
-## Every KPI Explained and Insights
+**Tool:** Microsoft Excel
 
-### 1. Total Customers — 10,000
+**Skills demonstrated:**
 
-This is the number of customer records in the raw-data sheet. All 10,000 `CustomerId` values are unique in the supplied workbook. This is the base population used for the retention and churn calculations.
+- **Power Query** to load and prepare the customer data
+- **Power Pivot (Data Model) and DAX measures** for Total Customers, Retained Customers, Retention Rate, Churned Customers, Churn Rate, Average Satisfaction, Average Tenure, and Average Age
+- **Pivot Tables** (16 in total) and **Pivot Charts** for segment analysis
+- **Slicers** (Gender, Geography, Age Group, Complained) that filter the dashboard interactively
+- **Calculated columns** using `IF` and `SWITCH` to create Yes/No churn flags and customer age groups
+- **Statistical analysis** with `CORREL` to test relationships between churn and age, credit score, and tenure
+- **Lookup and text formulas:** `GETPIVOTDATA`, `XLOOKUP`, `INDEX/MATCH`, `CONCAT`
+- **In-cell visuals** built with `REPT` (progress bars and star ratings)
+- **Data visualization:** map chart, scatter plots, combo (column + line) charts, bar charts, and doughnut chart
+- **Dashboard design and data storytelling** with page navigation
 
-### 2. Retained Customers — 7,962
+---
 
-These are customers with `Exited = 0`. They represent 79.62% of the dataset. Retention is the larger outcome group in this customer sample.
+## 🗃️ Dataset Contains
 
-### 3. Retention Rate — 79.62%
+**10,000 customer records** with **20 columns**, with no missing values and no duplicate customer IDs.
 
-**Calculation:** `Retained Customers / Total Customers`
+| Category | Columns |
+|---|---|
+| **Identifiers** | `CustomerId`, `Surname` |
+| **Demographics** | `Geography` (France, Germany, Spain), `Gender`, `Age`, `age group` (calculated) |
+| **Financial profile** | `CreditScore`, `Balance`, `EstimatedSalary`, `Point Earned` |
+| **Banking relationship** | `Tenure` (years), `NumOfProducts`, `HasCrCard`, `IsActiveMember`, `Card Type` (Diamond, Gold, Platinum, Silver), `Satisfaction Score` (1 to 5) |
+| **Complaints** | `Complain` (1/0), `Complained` (Yes/No, calculated) |
+| **Outcome** | `Exited` (1 = left, 0 = stayed), `Churned` (Yes/No, calculated) |
 
-A 79.62% retention rate means that 7,962 of the 10,000 records are marked as not having exited. This is a dataset-level proportion, not a forecast of future retention.
+**Age groups** (calculated with `SWITCH`): **Young** = under 35, **Middle-Age** = 35 to 49, **Old** = 50 to 69, **Very Old** = 70 and over.
+
+**Data notes**
 
-### 4. Churned Customers — 2,038
+- **Churn** means the customer exited the bank (`Exited = 1`). **Retained** means they stayed.
+- 36.2% of customers have a zero balance.
+- The dataset is a single snapshot with no dates, so trends over time and cohort analysis are not possible.
+- `Complain` and `Exited` are almost perfectly aligned (see the Complaints insight below), so complaint data should be treated with care.
 
-These are customers with `Exited = 1`. The workbook's `Churned` formula maps this binary outcome to the text label `Yes`.
+---
+
+## 📊 KPI Headline
+<p align="center">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Core_KPI.png" alt="Bank Loan KPI Summary" width="850">
+</p>
 
-### 5. Churn Rate — 20.38%
-
-**Calculation:** `Churned Customers / Total Customers`
-
-The churn rate is 20.38%, meaning 2,038 of the 10,000 customer records are marked as exited. This is the headline outcome for the segmentation analysis.
-
-### 6. Average Satisfaction Score — 3.0138 / 5
-
-This is the average of the `Satisfaction Score` field. The mean is close to 3 on the 1–5 scale. Segment-level churn rates for satisfaction scores 1 through 5 range from approximately 19.64% to 21.80%, so this workbook does not show a large separation in churn rates across those five score categories.
-
-### 7. Average Tenure — 5.0128
-
-This is the average of the `Tenure` field. The workbook does not spell out the unit in a separate data dictionary. The segment churn rates across tenure values 0–10 range from approximately 17.22% to 23.00%, which is a relatively narrow range compared with the differences seen across some other segments.
-
-### 8. Average Age — 38.9218
-
-This is the average of the `Age` field. The age-group segmentation shows a marked difference in observed churn rates, especially for the workbook's `Old` category (ages 50–69).
-
-### 9. Average Balance: Churned vs Retained
-
-| Customer outcome | Average balance |
-|---|---:|
-| Churned | **91,109.48** |
-| Retained | **72,742.75** |
-
-The average balance is higher among churned customers in this dataset. This is a descriptive difference and should not be interpreted as evidence that a higher balance causes churn. Monetary units are not specified in the workbook.
-
-## Segment Analysis and Key Insights
-
-### Churn by Geography
-
-| Geography | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| France | 5,014 | 811 | 16.17% |
-| Germany | 2,509 | 814 | **32.44%** |
-| Spain | 2,477 | 413 | 16.67% |
-
-Germany has the highest observed churn rate at 32.44%, nearly twice the rates shown for France and Spain. Germany and France have similar numbers of churned customers (814 and 811 respectively), even though the Germany customer base is about half the size of France's.
-
-### Churn by Gender
-
-| Gender | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| Female | 4,543 | 1,139 | **25.07%** |
-| Male | 5,457 | 899 | 16.47% |
-
-The female customer segment has a higher observed churn rate than the male segment in this dataset. This is a reason to investigate customer experience and product fit by segment, not a reason to assume gender itself causes churn.
-
-### Churn by Age Group
-
-| Age group | Age range used in workbook | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|---:|
-| Young | Under 35 | 3,679 | 290 | 7.88% |
-| Middle-Age | 35–49 | 4,926 | 1,114 | 22.61% |
-| Old | 50–69 | 1,244 | 619 | **49.76%** |
-| Very Old | 70 and above | 151 | 15 | 9.93% |
-
-The `Old` category has the highest observed churn rate. The `Very Old` category has a much smaller sample (151 customers), so its 9.93% rate should be interpreted cautiously. The age-group boundaries above come from the workbook's `SWITCH` formula.
-
-### Churn by Number of Products
-
-| Products held | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| 1 | 5,084 | 1,409 | 27.71% |
-| 2 | 4,590 | 349 | 7.60% |
-| 3 | 266 | 220 | **82.71%** |
-| 4 | 60 | 60 | **100.00%** |
-
-Customers with three or four products show very high churn rates, but those groups are small compared with the one- and two-product groups. The four-product result is based on only 60 customers. These groups should be investigated, but the rates should not be generalized without checking sample size, customer characteristics, and data definitions.
-
-### Churn by Active-Member Status
-
-| Member status | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| Inactive | 4,849 | 1,303 | **26.87%** |
-| Active | 5,151 | 735 | 14.27% |
-
-Inactive members have a substantially higher observed churn rate than active members. This supports testing engagement and service follow-up strategies, while measuring whether those interventions actually reduce churn.
-
-### Churn by Complaint Status
-
-| Complaint status | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| No | 7,956 | 4 | 0.05% |
-| Yes | 2,044 | 2,034 | **99.51%** |
-
-The relationship between the complaint flag and churn is unusually strong: 2,034 of 2,044 customers marked as having complained are also marked as churned. This may be a meaningful business signal, but the workbook does not document when a complaint is recorded. Before using `Complain` or `Complained` in a predictive model, verify that the complaint is known before the churn outcome; otherwise, it may create target leakage or reflect a field recorded after the event.
-
-### Churn by Card Type
-
-| Card type | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| Diamond | 2,507 | 546 | 21.78% |
-| Gold | 2,502 | 482 | 19.26% |
-| Platinum | 2,495 | 508 | 20.36% |
-| Silver | 2,496 | 502 | 20.11% |
-
-Churn rates across card types are relatively close, ranging from 19.26% to 21.78%. The card type alone does not show a large difference in this analysis.
-
-### Churn by Satisfaction Score
-
-| Satisfaction score | Customers | Churned customers | Churn rate |
-|---|---:|---:|---:|
-| 1 | 1,932 | 387 | 20.03% |
-| 2 | 2,014 | 439 | 21.80% |
-| 3 | 2,042 | 401 | 19.64% |
-| 4 | 2,008 | 414 | 20.62% |
-| 5 | 2,004 | 397 | 19.81% |
-
-The churn rates are fairly similar across satisfaction scores in this dataset. This result should be explored alongside how the satisfaction score is collected and whether it is available for all customer groups.
-
-## Recommendations to Improve
-
-1. **Investigate the Germany segment.** Review product usage, service issues, pricing, customer tenure, and complaint patterns in Germany to understand why its churn rate is higher. Avoid assuming geography itself is the cause.
-2. **Prioritize at-risk age groups for research.** The 50–69 age group has a 49.76% churn rate. Examine its product mix, account experience, and service needs before designing any retention intervention.
-3. **Improve engagement with inactive members.** Test targeted service check-ins, product education, or relevant engagement campaigns for inactive customers. Compare results with a control group rather than assuming the campaign works.
-4. **Review customers with three or four products.** Check whether product complexity, fees, suitability, or data-quality issues explain the high churn rates. Treat the four-product segment cautiously because it contains only 60 customers.
-5. **Audit the complaint field and its timing.** Confirm when complaints are logged relative to the churn event. Do not use a post-outcome complaint field in a churn prediction model.
-6. **Investigate average balance differences.** Compare balances, customer activity, product holdings, and service experiences for churned and retained customers. The higher average balance among churned customers may help prioritize analysis, but it is not evidence of causation.
-7. **Validate the analysis with additional variables and time periods.** The workbook has no transaction history, interaction timeline, or documented observation period. Add these sources before making operational or predictive decisions.
-8. **Complete the dashboard tabs.** The supplied `Dashboard` and `Others` sheets are empty. Populate the dashboard with a small set of headline KPIs and clearly labelled segment charts, or remove unused tabs from the final repository.
-9. **Document provenance and protect customer information.** Add the source URL and license. Before making the workbook public, confirm redistribution permission and consider removing or masking `CustomerId` and `Surname` from the shared raw-data file.
-
-## Conclusion
-
-This Excel project examines 10,000 bank customer records and reports an overall churn rate of 20.38% and retention rate of 79.62%. The clearest segment differences in the supplied data are higher churn in Germany, among customers aged 50–69, among inactive members, and among customers with three or four products. The complaint indicator is exceptionally closely aligned with churn and needs a timing/data-quality review before it is used for prediction.
-
-The analysis demonstrates practical Excel-based customer segmentation, KPI reporting, PivotTable/Data Model summaries, formula-driven fields, and business interpretation. The findings provide a starting point for deeper investigation and retention experiments; they do not establish causal explanations or guarantee that any proposed intervention will work.
-
-## How to Download and Use the Project
-
-1. Open the GitHub repository that contains this project.
-2. Select **Code → Download ZIP** and extract the downloaded folder, or clone the repository using Git.
-3. Open `Bank_Churn_Analysis.xlsx` using Microsoft Excel Desktop.
-4. Open `Customer_Churn_Records ` to review the source customer records and derived columns.
-5. Open `Analysis` to review headline KPIs and segment-level churn summaries.
-6. Review the formulas in `Churned`, `Complained`, and `age group` to understand how the workbook derives those fields.
-7. If you replace or add source records, preserve the original column names and table structure, then refresh the relevant PivotTables/Data Model outputs and verify that all KPI formulas and summaries update correctly.
-
-A recent version of Microsoft Excel Desktop is recommended because the workbook uses Data Model/PivotTable outputs and formulas such as `SWITCH` and `XLOOKUP`. Other spreadsheet applications may not preserve all workbook functionality.
-
-## About Me
-
-I am a BBA student and aspiring Data Analyst, currently developing practical skills in Excel, SQL, Python, Power BI, and statistics. I enjoy working with real-world datasets, identifying patterns in business problems, and communicating findings through structured analysis and clear reporting. This project demonstrates my Excel-based data analysis, customer segmentation, KPI reporting, and technical documentation skills.
-
+### Core KPIs
+
+| KPI | Value |
+|---|---|
+| **Total Customers** | **10,000** |
+| **Retained Customers** | **7,962** |
+| **Retention Rate** | **79.62%** |
+| **Churned Customers** | **2,038** |
+| **Churn Rate** | **20.38%** |
+| **Average Satisfaction Score** | **3.01 / 5** |
+| **Average Tenure** | **5.01 years** |
+| **Average Age** | **38.92 years** |
+
+### Supporting Churn Metrics
+
+| Metric | Result |
+|---|---|
+| **Churn by Gender** | Female **25.07%** vs. Male **16.47%** |
+| **Churn by Country** | Germany **32.44%**, Spain **16.67%**, France **16.17%** |
+| **Churn by Age Group** | Old **49.76%**, Middle-Age **22.61%**, Very Old **9.93%**, Young **7.88%** |
+| **Avg Balance: Churned vs. Retained** | **$91,109** vs. **$72,743** |
+| **Churn by Complaint** | Complained **99.51%** vs. No complaint **0.05%** |
+| **Correlation: Age vs. Churn Rate** | **+49.98%** |
+| **Correlation: Credit Score vs. Churn Rate** | **−44.48%** |
+
+*All Are Mentioned In-Detailed Below*
+
+---
+
+## 🔍 Analysis
+
+**Approach and process**
+
+1. **Loaded and prepared the data** with Power Query and stored it as an Excel Table.
+2. **Added calculated columns:** Yes/No flags for churn and complaints, and an age group column using `SWITCH`.
+3. **Built a Data Model with DAX measures** for the retention and churn KPIs so they respond to every slicer.
+4. **Created 16 pivot tables** to break churn down by gender, country, age group, number of products, tenure, satisfaction score, card type, and complaint status.
+5. **Tested relationships** with `CORREL` for age, credit score, and tenure against churn rate.
+6. **Compared balances** of churned and retained customers.
+7. **Designed two dashboard pages** with slicers for Gender, Geography, Age Group, and Complained, plus in-cell progress bars and star ratings for the KPI cards.
+8. **Went deeper on drivers.** Checked churn rates by activity status, balance, and credit score band, and combined segments (for example, country and gender) to find the highest-risk groups.
+
+**Dashboard pages**
+
+| Page | What it shows |
+|---|---|
+| **Dashboard** | KPI cards, churn by gender, country (map and bar), age (scatter and age group), credit score, average balance, and complaints |
+| **Others** | Churn by number of products, tenure, satisfaction score, and card type |
+
+---
+
+## 💡 Every KPI Depth Explained and Insights
+
+### 1. Total Customers: 10,000
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Total_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
+**What it means:** The size of the customer base analyzed.
+- The base is split almost evenly by gender (54.6% male, 45.4% female).
+- **France holds 50.1%** of customers, with Germany (25.1%) and Spain (24.8%) splitting the rest.
+
+### 2. Retention Rate: 79.62% | Retained Customers: 7,962
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Retained_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
+**What it means:** The share of customers who stayed with the bank.
+- About **4 in 5 customers stay**, which is a decent base but leaves clear room to improve.
+- Retained customers are younger on average (**37.4 years**) than churned customers (**44.8 years**).
+- For Create Bar Visual Use This Formula Used `REPT("█",ROUND(C4*20,0)) & REPT("░",20-ROUND(C4*20,0))`
+
+### 3. Churn Rate: 20.38% | Churned Customers: 2,038
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Churned_customers.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
+**What it means:** The share of customers who left. This is the central KPI of the project.
+- **1 in 5 customers has left.**
+- For Create This Visual Formula Used `REPT("█",ROUND(E4*20,0)) & REPT("░",20-ROUND(E4*20,0))`
+- Churn is not spread evenly. A handful of segments account for most of it:
+  - **Germany** has 25% of customers but **40% of churners**.
+  - **Women** are 45% of customers but **56% of churners**.
+  - **Customers aged 40 to 59** are 35% of customers but **63% of churners**.
+  - **Inactive members** are 48% of customers but **64% of churners**.
+
+### 4. Average Satisfaction Score: 3.01 out of 5
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/Avg_satisfaction.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
+**What it means:** The average survey rating given by customers.
+- A middle-of-the-road score of 3.01 suggests customers are neither delighted nor unhappy.
+- For Create This Visual Formula Used `REPT("★", INT(F4)) & IF(F4-INT(F4)>=0.5,"⯨","") & REPT("☆", 5 - INT(F4) - IF(F4-INT(F4)>=0.5,1,0))`
+- **Surprisingly, satisfaction does not predict churn.** Churn sits at about 20% for every score from 1 to 5 (19.6% to 21.8%), and customers who rated 5 leave as often as those who rated 1.
+- This means the current survey is **not capturing what actually drives people away.**
+
+### 5. Average Tenure: 5.01 years
+
+**What it means:** How long customers have been with the bank.
+- Churn is highest in a customer's first two years (about **22 to 23%**) and lowest at 7 years (about **17%**), but it moves between roughly 17% and 23% with no clear trend.
+- Tenure alone is not a strong churn signal.
+
+### 6. Average Age: 38.92 years | Churn by Age
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_by%20age.png" alt="Bank Loan KPI Summary" width="250">
+</p>
+
+**What it means:** The typical customer is in their late 30s, but the customers who leave are older.
+- **Age is one of the strongest churn drivers.** The workbook's age vs. churn rate correlation is **+49.98%**, meaning churn rate rises as age rises.
+- By age group: **Old (50 to 69) churn at 49.76%**, versus **22.61% for Middle-Age** and just **7.88% for Young** customers.
+- Customers aged **50 to 59 have the highest churn of any age band, at about 56%.**
+- *Very Old (70+) churn is low (9.93%) but this group has only 151 customers, so treat it with caution.*
+<p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_by%20age_chart.png" alt="Bank Loan KPI Summary" width="250">
+</p>
+
+### 7. Churn by Gender: Female 25.07% | Male 16.47%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender.png" alt="Bank Loan KPI Summary" width="360">
+</p>
+
+**What it means:** Women leave at **1.5 times** the rate of men, a gap of **8.6 percentage points**.
+- The gap appears in **every country**, so it is not explained by geography alone.
+ <p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender_chart.png" alt="Bank Loan KPI Summary" width="200">
+</p> 
+
+### 8. Churn by Location: Germany 32.44% | Spain 16.67% | France 16.17%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location.png" alt="Bank Loan KPI Summary" width="380">
+</p>
+
+**What it means:** German customers churn at **twice** the rate of French and Spanish customers.
+- Germany also has the **highest average balance (about $119.7K vs. about $62K in France and Spain)**, so the customers leaving there carry more money.
+- **German women are the highest-risk country and gender combination, at 37.6% churn.**
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_location_chart.png" alt="Bank Loan KPI Summary" width="350">
+</p> 
+
+### 9. Average Balance: Churned $91,109 vs. Retained $72,743
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/avg_balanced_churn.png" alt="Bank Loan KPI Summary" width="380">
+</p>
+
+**What it means:** Customers who leave hold **25% more money** than those who stay.
+- Churned customers held about **$185.7M**, or **24.3% of all balances**, so the financial impact of churn is bigger than the 20.38% headcount suggests.
+- Customers with a zero balance churn less (13.8%) than customers with a balance (24.1%).
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/balanced_churn_chart.png" alt="Bank Loan KPI Summary" width="205">
+</p> 
+
+### 10. Churn by Number of Products
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_product.png" alt="Bank Loan KPI Summary" width="380">
+</p>
+
+| Products held | Customers | Churn rate |
+|---|---|---|
+| 1 | 5,084 | 27.71% |
+| **2** | **4,590** | **7.60%** |
+| 3 | 266 | 82.71% |
+| 4 | 60 | 100% |
+
+- **Holding exactly 2 products is the "sweet spot"**, with by far the lowest churn.
+- Customers with 3 or more products are only 3.3% of the base, but **86% of them leave**. This may point to a product fit, pricing, or service problem for bundled customers.
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_product_chart.png" alt="Bank Loan KPI Summary" width="350">
+</p> 
+
+### 11. Churn by Activity Status
+- **Inactive members churn at 26.87%** versus **14.27% for active members**, almost double.
+- Among German customers, inactive members churn at **41%**.
+
+### 12. Churn by Complaints: 99.51% vs. 0.05%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_complain.png" alt="Bank Loan KPI Summary" width="290">
+</p>
+
+- Of the **2,044 customers who complained, 2,034 (99.5%) left**. Of the 7,956 who did not complain, only **4** left.
+- **Complaints are the strongest signal in the dataset.**
+- ⚠️ **A caution:** A link this close to 100% suggests the complaint may have been recorded *at or after* the customer left. Before using complaints to predict churn, confirm when complaints are logged relative to exit.
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_complain_chart.png" alt="Bank Loan KPI Summary" width="270">
+</p> 
+
+### 13. Credit Score, Card Type, and Salary
+<p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/credit_score_churn_chart.png" alt="Bank Loan KPI Summary" width="270">
+</p> 
+
+- **Credit score:** The workbook shows a **−44.48%** correlation between credit score and churn rate. However, this correlates the churn rate for each individual score, and many scores have very few customers. Churn is almost flat across credit score bands (**18.6% to 22.0%**), so credit score is a **weak** churn driver at the customer level.
+- **Card type:** Churn is similar across all cards: Diamond 21.78%, Platinum 20.36%, Silver 20.11%, Gold 19.26%.
+- **Estimated salary** and **having a credit card** show almost no difference between churned and retained customers.
+
+---
+
+## 🧩 Challenges I Faced
+ 
+- **A misleading correlation:** The credit score vs. churn rate correlation (−44.48%) looked strong, but many scores have very few customers. Checking churn by credit score band showed the real effect is weak.
+- **Complaints almost perfectly matched churn:** 99.5% of complainers left, which suggests a timing issue in the data. I flagged it instead of treating complaints as a safe predictor.
+- **Small segments:** Groups such as Very Old customers (151) and customers with 4 products (60) can swing the percentages, so I read them with caution.
+- **Making KPIs respond to slicers:** I built DAX measures in the Data Model so the retention and churn KPIs update with every filter.
+
+---
+
+## 🎯 Key Insights
+
+1. **One in five customers (20.38%) has left**, and churn is concentrated in specific groups.
+2. **Complaints are the clearest warning sign.** 99.5% of customers who complained left, which makes complaint handling the most important retention lever, subject to confirming the timing of the data.
+3. **Germany is the biggest hotspot.** Churn is 32.44%, twice the rate in France or Spain, and German customers hold the largest balances.
+4. **Women churn more than men** (25.07% vs. 16.47%) in every country.
+5. **Older customers leave the most.** Customers aged 50 to 59 churn at about 56%, and the "Old" group at 49.76%.
+6. **Two products is the sweet spot.** Churn is 7.6% for 2 products, 27.7% for 1 product, and above 80% for 3 or more.
+7. **Inactive members are at high risk,** churning at nearly double the rate of active members.
+8. **Churn costs more than its headcount.** Churned customers hold higher balances and took about **$185.7M (24.3%)** of total balances with them.
+9. **Satisfaction scores do not predict churn.** Churn is about 20% at every rating, so the survey is missing the real reasons customers leave.
+
+---
+
+## ✅ Recommendations to Improve
+
+1. **Build a complaint fast-track.** Resolve complaints within a set time, assign an owner, and follow up after resolution. First, confirm when complaints are logged relative to exit, to make sure they can be used as an early warning.
+2. **Launch a Germany retention program.** Investigate local competition, fees, and service quality, and give high-balance German customers a dedicated relationship manager or loyalty offer.
+3. **Re-engage inactive members.** Use reminders, rewards for account activity, and personalized offers to turn inactive customers into active ones.
+4. **Create offers for the 40 to 59 age group,** such as retirement planning, savings, and wealth products, with proactive outreach for customers aged 50 to 59.
+5. **Investigate why women churn more.** Review product fit, service experience, and channel preferences, and fix root causes instead of simply targeting by gender.
+6. **Guide customers toward a 2-product relationship.** Encourage single-product customers to add a second product, and review pricing and service for customers with 3 or more products.
+7. **Protect high-balance customers.** Set up alerts when a high-balance customer's activity or balance drops, and prioritize them for personal outreach.
+
+---
+
+## 🏁 Conclusion
+
+The bank keeps about **80% of its customers**, but the **20.38% who leave are not random**. They are more likely to be **older, female, based in Germany, inactive, holding a single product, or holding 3 or more products**, and they take **more money** with them than the customers who stay. Complaints stand out as the strongest signal, while satisfaction score, card type, and credit score barely separate leavers from stayers.
+
+By targeting the high-risk groups (German customers, ages 50 to 59, inactive members, and complainants) and rethinking how satisfaction is measured, the bank can focus its retention spending where it will have the biggest effect. The interactive dashboard makes it easy to monitor these segments as new data arrives.
+
+---
+
+## ⬇️ How to Download and Use Project
+
+### Requirements
+- **Microsoft Excel for desktop** (Excel 2016 or later, or Microsoft 365). **Excel for Windows is recommended**, because the Data Model, Power Pivot, and map chart features work best there.
+- ⚠️ Excel Online, Google Sheets, and LibreOffice may not display the map chart, slicers, or Data Model measures correctly.
+
+### Steps
+1. **Download the project**
+2. **Open** `Bank_Churn_Analysis.xlsx` in Excel. If prompted, click **Enable Editing**.
+3. **Explore the dashboards**
+   - Start on the **Dashboard** sheet for the headline KPIs and churn by gender, country, age, credit score, balance, and complaints.
+   - Open the **Others** sheet for churn by products, tenure, satisfaction, and card type.
+4. **Filter interactively.** Use the **Gender, Geography, Age Group, and Complained** slicers to explore segments. Hold `Ctrl` to select multiple values, and click the clear-filter icon to reset.
+5. **Inspect the logic.**
+   - **`Analysis` sheet:** pivot tables, correlation formulas, and chart sources.
+   - **`Customer_Churn_Records` sheet:** the raw data and calculated columns.
+   - **Power Pivot:** go to **Data → Manage Data Model** to see the DAX measures.
+6. **Refresh with new data.** Update the raw data table, then go to **Data → Refresh All**.
+
+### Repository structure
+```
+├── images/                    # Dashboard screenshots
+├── Bank_Churn_Analysis.xlsx   # Dataset, data model, pivot tables, and dashboards
+└── README.md                  # Project documentation
+```
+
+---
+
+## 👋 About Me
+
+Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
+
+- 🎓 **Background:** Currently pursuing a Bachelor of Business Administration (BBA)
+- 🛠️ **Skills:** Excel, Statistics, Power BI, Python, SQL, and Interactive Dashboard Creation
+- 💼 **Interests:** Data Analytics, Business Intelligence, Data Storytelling, and Retail/E-commerce Operations
+- 🎯 **Currently:** Looking for a **Data Analyst** role.
+
+**Let's connect**
+
+- 💼 LinkedIn: _[your-linkedin-url]_
+- 🐙 GitHub: _[your-github-url]_
+- 📧 Email: _[your-email]_
+
+⭐ *If you found this project helpful, please consider giving the repository a star!*
