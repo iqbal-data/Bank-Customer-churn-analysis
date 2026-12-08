@@ -278,11 +278,22 @@ Supporting questions:
 - Among German customers, inactive members churn at **41%**.
 
 ### 12. Churn by Complaints: 99.51% vs. 0.05%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_complain.png" alt="Bank Loan KPI Summary" width="290">
+</p>
+
 - Of the **2,044 customers who complained, 2,034 (99.5%) left**. Of the 7,956 who did not complain, only **4** left.
 - **Complaints are the strongest signal in the dataset.**
 - ⚠️ **A caution:** A link this close to 100% suggests the complaint may have been recorded *at or after* the customer left. Before using complaints to predict churn, confirm when complaints are logged relative to exit.
+  <p align="center">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_complain_chart.png" alt="Bank Loan KPI Summary" width="270">
+</p> 
 
 ### 13. Credit Score, Card Type, and Salary
+<p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/credit_score_churn_chart.png" alt="Bank Loan KPI Summary" width="270">
+</p> 
+
 - **Credit score:** The workbook shows a **−44.48%** correlation between credit score and churn rate. However, this correlates the churn rate for each individual score, and many scores have very few customers. Churn is almost flat across credit score bands (**18.6% to 22.0%**), so credit score is a **weak** churn driver at the customer level.
 - **Card type:** Churn is similar across all cards: Diamond 21.78%, Platinum 20.36%, Silver 20.11%, Gold 19.26%.
 - **Estimated salary** and **having a credit card** show almost no difference between churned and retained customers.
@@ -300,7 +311,6 @@ Supporting questions:
 7. **Inactive members are at high risk,** churning at nearly double the rate of active members.
 8. **Churn costs more than its headcount.** Churned customers hold higher balances and took about **$185.7M (24.3%)** of total balances with them.
 9. **Satisfaction scores do not predict churn.** Churn is about 20% at every rating, so the survey is missing the real reasons customers leave.
-10. **Card type, tenure, credit score, and salary matter little** compared with the factors above.
 
 ---
 
@@ -313,9 +323,6 @@ Supporting questions:
 5. **Investigate why women churn more.** Review product fit, service experience, and channel preferences, and fix root causes instead of simply targeting by gender.
 6. **Guide customers toward a 2-product relationship.** Encourage single-product customers to add a second product, and review pricing and service for customers with 3 or more products.
 7. **Protect high-balance customers.** Set up alerts when a high-balance customer's activity or balance drops, and prioritize them for personal outreach.
-8. **Redesign the satisfaction survey.** Add questions on reasons for dissatisfaction and likelihood to recommend (NPS), because the current score does not reflect churn risk.
-9. **Avoid over-investing in low-impact levers** such as card tier changes or credit-score targeting, which show little link to churn.
-10. **Next step: build a predictive model.** Use these findings as features for a churn-risk model (for example, logistic regression), and add an exit date to the data to avoid timing bias.
 
 ---
 
@@ -335,11 +342,6 @@ By targeting the high-risk groups (German customers, ages 50 to 59, inactive mem
 
 ### Steps
 1. **Download the project**
-   - Click the green **Code** button on this repository, then choose **Download ZIP**, and unzip it, **or**
-   - Clone it with Git:
-     ```bash
-     git clone https://github.com/<your-username>/<your-repo-name>.git
-     ```
 2. **Open** `Bank_Churn_Analysis.xlsx` in Excel. If prompted, click **Enable Editing**.
 3. **Explore the dashboards**
    - Start on the **Dashboard** sheet for the headline KPIs and churn by gender, country, age, credit score, balance, and complaints.
@@ -353,8 +355,8 @@ By targeting the high-risk groups (German customers, ages 50 to 59, inactive mem
 
 ### Repository structure
 ```
-├── Bank_Churn_Analysis.xlsx   # Dataset, data model, pivot tables, and dashboards
 ├── images/                    # Dashboard screenshots
+├── Bank_Churn_Analysis.xlsx   # Dataset, data model, pivot tables, and dashboards
 └── README.md                  # Project documentation
 ```
 
@@ -362,12 +364,12 @@ By targeting the high-risk groups (German customers, ages 50 to 59, inactive mem
 
 ## 👋 About Me
 
-Hi, I'm **[Your Name]**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
+Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
 
-- 🎓 **Background:** _[Your degree / certification / current role]_
-- 🛠️ **Skills:** Excel (Power Query, Power Pivot, DAX), _[SQL, Python, Power BI, Tableau, etc.]_
-- 💼 **Interests:** _[Customer analytics, banking and finance, business intelligence, dashboarding, etc.]_
-- 🎯 **Currently:** _[Looking for a Data Analyst role / learning X / building Y]_
+- 🎓 **Background:** Currently pursuing a Bachelor of Business Administration (BBA)
+- 🛠️ **Skills:** Excel, Statistics, Power BI, Python, SQL, and Interactive Dashboard Creation
+- 💼 **Interests:** Data Analytics, Business Intelligence, Data Storytelling, and Retail/E-commerce Operations
+- 🎯 **Currently:** Looking for a **Data Analyst** role.
 
 **Let's connect**
 
