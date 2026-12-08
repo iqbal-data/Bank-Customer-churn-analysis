@@ -207,15 +207,29 @@ Supporting questions:
 - Tenure alone is not a strong churn signal.
 
 ### 6. Average Age: 38.92 years | Churn by Age
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_by%20age.png" alt="Bank Loan KPI Summary" width="250">
+</p>
+
 **What it means:** The typical customer is in their late 30s, but the customers who leave are older.
 - **Age is one of the strongest churn drivers.** The workbook's age vs. churn rate correlation is **+49.98%**, meaning churn rate rises as age rises.
 - By age group: **Old (50 to 69) churn at 49.76%**, versus **22.61% for Middle-Age** and just **7.88% for Young** customers.
 - Customers aged **50 to 59 have the highest churn of any age band, at about 56%.**
 - *Very Old (70+) churn is low (9.93%) but this group has only 151 customers, so treat it with caution.*
+<p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_by%20age_chart.png" alt="Bank Loan KPI Summary" width="250">
+</p>
 
 ### 7. Churn by Gender: Female 25.07% | Male 16.47%
+<p align="left">
+  <img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender.png" alt="Bank Loan KPI Summary" width="350">
+</p>
+
 **What it means:** Women leave at **1.5 times** the rate of men, a gap of **8.6 percentage points**.
 - The gap appears in **every country**, so it is not explained by geography alone.
+ <p align="left">
+<img src="https://github.com/iqbal-data/Bank-Customer-churn-analysis/blob/main/Images/churn_gender_chart.png" alt="Bank Loan KPI Summary" width="200">
+</p> 
 
 ### 8. Churn by Location: Germany 32.44% | Spain 16.67% | France 16.17%
 **What it means:** German customers churn at **twice** the rate of French and Spanish customers.
