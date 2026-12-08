@@ -300,6 +300,15 @@ Supporting questions:
 
 ---
 
+## 🧩 Challenges I Faced
+ 
+- **A misleading correlation:** The credit score vs. churn rate correlation (−44.48%) looked strong, but many scores have very few customers. Checking churn by credit score band showed the real effect is weak.
+- **Complaints almost perfectly matched churn:** 99.5% of complainers left, which suggests a timing issue in the data. I flagged it instead of treating complaints as a safe predictor.
+- **Small segments:** Groups such as Very Old customers (151) and customers with 4 products (60) can swing the percentages, so I read them with caution.
+- **Making KPIs respond to slicers:** I built DAX measures in the Data Model so the retention and churn KPIs update with every filter.
+
+---
+
 ## 🎯 Key Insights
 
 1. **One in five customers (20.38%) has left**, and churn is concentrated in specific groups.
